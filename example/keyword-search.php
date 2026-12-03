@@ -39,26 +39,26 @@ if (!empty($_GET['keyword'])) {
         <?php if (empty($results)) { ?>
             <div class="alert">No results!</div>
         <?php } else { ?>
-        <h2 class="text-center pb-30">Result (<?php echo ucwords($_GET['keyword'], ' '); ?>)</h2>
+            <h2 class="text-center pb-30">Result (<?php echo ucwords($_GET['keyword'], ' '); ?>)</h2>
 
-        <div class="flex-container">
-            <table class="table">
-                <tr>
-                    <th>Id</th>
-                    <th>Keyword</th>
-                    <th>Total titles</th>
-                </tr>
-                <?php foreach ($results as $result) { ?>
+            <div class="flex-container">
+                <table class="table">
                     <tr>
-                        <td><?php echo $result['id']; ?></td>
-                        <td>
-                            <a href="title-search.php?keywords=<?php echo $result['keyword']; ?>"><?php echo $result['keyword']; ?></a>
-                        </td>
-                        <td><?php echo number_format($result['total_titles']); ?></td>
+                        <th>Id</th>
+                        <th>Keyword</th>
+                        <th>Total titles</th>
                     </tr>
-                <?php } ?>
-            </table>
-        </div>
+                    <?php foreach ($results as $result) { ?>
+                        <tr>
+                            <td><?php echo $result['id']; ?></td>
+                            <td>
+                                <a href="title-search.php?keywords=<?php echo $result['keyword']; ?>"><?php echo $result['keyword']; ?></a>
+                            </td>
+                            <td><?php echo number_format($result['total_titles']); ?></td>
+                        </tr>
+                    <?php } ?>
+                </table>
+            </div>
         <?php } ?>
     </div>
 </div>
